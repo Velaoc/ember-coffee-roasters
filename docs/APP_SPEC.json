@@ -1,0 +1,70 @@
+{
+  "name": "Ember Coffee Roasters",
+  "purpose": "Online store for a small specialty coffee roaster: browse coffees with photos and prices, cart, checkout, and past orders for signed-in customers.",
+  "actors": [
+    "Guest (browse, cart, email-only checkout)",
+    "Signed-in customer (owns orders, views past orders)",
+    "Admin (products, inventory, orders)"
+  ],
+  "entities": [
+    {
+      "name": "Product",
+      "relationships": [
+        "catalog item with name, slug, sku, description, price, currency, inventory",
+        "attached image or allowlisted external image URL",
+        "has many LineItems"
+      ]
+    },
+    {
+      "name": "LineItem",
+      "relationships": [
+        "snapshot of product name/sku/unit price/quantity at order time",
+        "belongs to Order and optional Product"
+      ]
+    },
+    {
+      "name": "Order",
+      "relationships": [
+        "pending/paid/fulfilled/canceled/refunded states",
+        "belongs to optional User",
+        "has many LineItems and PaymentEvents",
+        "stores email, totals, legal assent, reservation expiry"
+      ]
+    },
+    {
+      "name": "User",
+      "relationships": [
+        "has many Orders (nullify on delete)",
+        "has many LegalAcceptances"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Browse catalog",
+      "description": "Guest views active in-stock products with photo, description, price"
+    },
+    {
+      "name": "Cart and checkout",
+      "description": "Add items to cart, enter email, accept terms, pay via simulator or Stripe"
+    },
+    {
+      "name": "Past orders",
+      "description": "Signed-in customer sees their own past orders with items and status"
+    },
+    {
+      "name": "Admin",
+      "description": "Manage products, availability, inventory, orders"
+    }
+  ],
+  "modules": [
+    "storefront"
+  ],
+  "integrations": [
+    {
+      "name": "Stripe",
+      "demo_adapter": true
+    }
+  ],
+  "seed_demo": "Six coffees (Ethiopia, Colombia, Guatemala, Kenya, Brazil, decaf blend) plus one ceramic mug; a demo signed-in customer with past orders."
+}
