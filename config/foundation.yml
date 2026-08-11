@@ -13,13 +13,17 @@ shared:
   # plain wordmark instead.
   logo_url: ""
 
+  # Absolute URL or asset path for the product logo. Blank renders a
+  # plain wordmark instead.
+  logo_url: ""
+
   # Seed color the Material Design 3 token generator will derive light
   # and dark palettes from.
   brand_seed_color: "#6750A4"
 
   # Fallbacks for pages that do not set their own title/description.
-  default_page_title: "Welcome"
-  default_page_description: "A production-ready Rails application."
+  default_page_title: "Ember Coffee Roasters"
+  default_page_description: "Small-batch specialty coffee, roasted and shipped weekly from our own roastery."
 
   # Absolute URL of the default Open Graph / social sharing image.
   # Blank omits the og:image tag.
@@ -30,12 +34,13 @@ shared:
   social_links: {}
 
   # Operator mailboxes surfaced in support links and legal pages.
-  support_email: "support@example.com"
-  legal_email: "legal@example.com"
+  # Demo operator mailboxes (test-only deployment).
+  support_email: "support@embercoffee.test"
+  legal_email: "legal@embercoffee.test"
 
   # Canonical production domain, no scheme. Used for sitemaps and
   # absolute URLs in mail.
-  domain: "example.com"
+  domain: "ember-coffee-roasters-5ab2.demo.holode.xyz"
 
   # Exact storefront feature flag (SPEC M8): only the YAML boolean true
   # enables its routes, navigation, models' entry points, and production
